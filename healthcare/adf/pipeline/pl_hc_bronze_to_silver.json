@@ -1,0 +1,35 @@
+{
+    "name": "pl_hc_bronze_to_silver",
+    "properties": {
+        "activities": [
+            {
+                "name": "LoadSilver",
+                "type": "DatabricksNotebook",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "notebookPath": "/Users/rajputamol395@gmail.com/silver_nb"
+                },
+                "linkedServiceName": {
+                    "referenceName": "ls_hc_databricks",
+                    "type": "LinkedServiceReference"
+                }
+            }
+        ],
+        "parameters": {
+            "pBatchId": {
+                "type": "string"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-11-24T11:10:28Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}
